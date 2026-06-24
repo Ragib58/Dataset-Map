@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  background-color: #f8fafc;
+  min-height: 100%;
+}
+html.dark, html.dark body, html.dark #root {
+  background-color: #020617;
+}
+
+/* Fix Tailwind Preflight conflict with Leaflet tile images */
+.leaflet-container img {
+  max-width: none !important;
+}
+.leaflet-tile {
+  height: 256px !important;
+  width: 256px !important;
+  max-width: none !important;
+}
+
+/* Ensure Leaflet SVG layers are not affected by Tailwind display:block reset */
+.leaflet-pane > svg,
+.leaflet-pane > canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Leaflet container stacking */
+.leaflet-container {
+  z-index: 0;
+}
+
+@layer utilities {
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+  .animation-delay-6000 {
+    animation-delay: 6s;
+  }
+}
+
+/* Smooth scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.3) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(139, 92, 246, 0.3);
+  border-radius: 3px;
+}
