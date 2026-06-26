@@ -116,6 +116,23 @@ func main() {
 		admin.GET("/stats", adminHandler.Stats)
 	}
 
+	// Serve React frontend static files from /app/public.
+	// r.Static registers both "GET /path" and "HEAD /path" for the directory,
+	// so all asset requests (JS, CSS, images) are handled here.
+	r.Static("/assets", "/app/public/assets")
+	r.StaticFile("/favicon.ico", "/app/public/favicon.ico")
+
+	// SPA fallback: any route not matched by the API or static handlers above
+	// returns index.html so that React Router can handle client-side navigation.
+	r.NoRoute(func(c *gin.Context) {
+		c.File("/app/public/index.html")
+	})
+
+	// Root — serve index.html directly for the bare "/" path.
+	r.GET("/", func(c *gin.Context) {
+		c.File("/app/public/index.html")
+	})
+
 	log.Printf("Server listening on :%s  |  Swagger: http://localhost:%s/swagger/index.html", cfg.Port, cfg.Port)
 	if err := r.Run(":" + cfg.Port); err != nil {
 		log.Fatalf("Server error: %v", err)
