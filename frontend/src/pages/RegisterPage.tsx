@@ -5,9 +5,10 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useMutation } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
-import { Database, Eye, EyeOff, Lock, Mail, Sparkles, User } from 'lucide-react'
+import { Database, Eye, EyeOff, Lock, Mail, Moon, Sparkles, Sun, User } from 'lucide-react'
 import { authApi } from '../api/auth'
 import { useAuthStore } from '../store/authStore'
+import { useThemeStore } from '../store/themeStore'
 import AnimatedBackground from '../components/AnimatedBackground'
 
 const schema = z
@@ -30,6 +31,7 @@ export default function RegisterPage() {
   const navigate = useNavigate()
   const setAuth = useAuthStore((s) => s.setAuth)
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
+  const { theme, toggleTheme } = useThemeStore()
 
   if (isAuthenticated) {
     navigate('/dashboard', { replace: true })
@@ -65,11 +67,20 @@ export default function RegisterPage() {
   const onSubmit = (data: FormData) =>
     mutation.mutate({ name: data.name, email: data.email, password: data.password })
 
-  const inputCls = 'w-full bg-white/[0.06] dark:bg-white/[0.05] border border-white/[0.12] dark:border-white/[0.08] hover:border-white/30 dark:hover:border-white/20 focus:border-purple-500/60 focus:bg-white/[0.1] dark:focus:bg-white/[0.07] rounded-xl py-3 text-white placeholder-white/30 dark:placeholder-white/20 outline-none focus:ring-2 focus:ring-purple-500/20 transition-all text-sm'
+  const inputCls = 'w-full bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/20 focus:border-purple-500/60 focus:bg-white dark:focus:bg-white/[0.07] rounded-xl py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-white/20 outline-none focus:ring-2 focus:ring-purple-500/20 transition-all text-sm'
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 py-10">
       <AnimatedBackground />
+
+      <button
+        type="button"
+        onClick={toggleTheme}
+        title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        className="absolute top-4 right-4 flex items-center justify-center w-10 h-10 rounded-xl text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white bg-white/70 dark:bg-white/[0.06] hover:bg-white dark:hover:bg-white/[0.1] border border-slate-200 dark:border-white/[0.08] backdrop-blur-xl transition-all"
+      >
+        {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+      </button>
 
       <div className="w-full max-w-md">
         {/* Logo */}
@@ -83,22 +94,22 @@ export default function RegisterPage() {
         </div>
 
         {/* Card */}
-        <div className="bg-white/[0.08] dark:bg-white/[0.04] backdrop-blur-2xl border border-white/[0.15] dark:border-white/[0.08] rounded-3xl p-8 shadow-2xl shadow-black/20 dark:shadow-black/40">
+        <div className="bg-white/80 dark:bg-white/[0.04] backdrop-blur-2xl border border-slate-200 dark:border-white/[0.08] rounded-3xl p-8 shadow-2xl shadow-slate-200/50 dark:shadow-black/40">
           <div className="text-center mb-8">
-            <h1 className="text-2xl font-bold text-white">Create an account</h1>
-            <p className="text-white/50 dark:text-white/40 text-sm mt-1">Start managing your datasets today</p>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Create an account</h1>
+            <p className="text-slate-500 dark:text-white/40 text-sm mt-1">Start managing your datasets today</p>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             {/* Full name */}
             <div>
-              <label className="block text-xs font-medium text-white/70 dark:text-white/60 mb-1.5 uppercase tracking-wider">
+              <label className="block text-xs font-medium text-slate-600 dark:text-white/60 mb-1.5 uppercase tracking-wider">
                 Full name
               </label>
               <div className="relative">
                 <User
                   size={16}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 dark:text-white/30 pointer-events-none"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/30 pointer-events-none"
                 />
                 <input
                   {...register('name')}
@@ -115,13 +126,13 @@ export default function RegisterPage() {
 
             {/* Email */}
             <div>
-              <label className="block text-xs font-medium text-white/70 dark:text-white/60 mb-1.5 uppercase tracking-wider">
+              <label className="block text-xs font-medium text-slate-600 dark:text-white/60 mb-1.5 uppercase tracking-wider">
                 Email
               </label>
               <div className="relative">
                 <Mail
                   size={16}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 dark:text-white/30 pointer-events-none"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/30 pointer-events-none"
                 />
                 <input
                   {...register('email')}
@@ -138,13 +149,13 @@ export default function RegisterPage() {
 
             {/* Password */}
             <div>
-              <label className="block text-xs font-medium text-white/70 dark:text-white/60 mb-1.5 uppercase tracking-wider">
+              <label className="block text-xs font-medium text-slate-600 dark:text-white/60 mb-1.5 uppercase tracking-wider">
                 Password
               </label>
               <div className="relative">
                 <Lock
                   size={16}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 dark:text-white/30 pointer-events-none"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/30 pointer-events-none"
                 />
                 <input
                   {...register('password')}
@@ -157,7 +168,7 @@ export default function RegisterPage() {
                   type="button"
                   tabIndex={-1}
                   onClick={() => setShowPwd((v) => !v)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/40 dark:text-white/30 hover:text-white/70 transition-colors"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/30 hover:text-slate-700 dark:hover:text-white/70 transition-colors"
                 >
                   {showPwd ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -173,7 +184,7 @@ export default function RegisterPage() {
                         className={`h-1 flex-1 rounded-full transition-colors duration-300 ${
                           i < strength.score
                             ? strength.color
-                            : 'bg-white/10'
+                            : 'bg-slate-200 dark:bg-white/10'
                         }`}
                       />
                     ))}
@@ -189,13 +200,13 @@ export default function RegisterPage() {
 
             {/* Confirm password */}
             <div>
-              <label className="block text-xs font-medium text-white/70 dark:text-white/60 mb-1.5 uppercase tracking-wider">
+              <label className="block text-xs font-medium text-slate-600 dark:text-white/60 mb-1.5 uppercase tracking-wider">
                 Confirm password
               </label>
               <div className="relative">
                 <Lock
                   size={16}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 dark:text-white/30 pointer-events-none"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/30 pointer-events-none"
                 />
                 <input
                   {...register('confirmPassword')}
@@ -208,7 +219,7 @@ export default function RegisterPage() {
                   type="button"
                   tabIndex={-1}
                   onClick={() => setShowConfirm((v) => !v)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/40 dark:text-white/30 hover:text-white/70 transition-colors"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/30 hover:text-slate-700 dark:hover:text-white/70 transition-colors"
                 >
                   {showConfirm ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -239,11 +250,11 @@ export default function RegisterPage() {
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-white/40 dark:text-white/30 text-sm">
+            <p className="text-slate-500 dark:text-white/30 text-sm">
               Already have an account?{' '}
               <Link
                 to="/login"
-                className="text-purple-400 hover:text-purple-300 font-medium transition-colors"
+                className="text-purple-500 dark:text-purple-400 hover:text-purple-600 dark:hover:text-purple-300 font-medium transition-colors"
               >
                 Sign in
               </Link>
@@ -251,7 +262,7 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        <p className="text-center text-white/30 dark:text-white/20 text-xs mt-6">
+        <p className="text-center text-slate-400 dark:text-white/20 text-xs mt-6">
           By creating an account you agree to our Terms of Service
         </p>
       </div>

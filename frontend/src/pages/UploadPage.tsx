@@ -1,11 +1,11 @@
-import { useCallback, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { CheckCircle2, Download, FileSpreadsheet, Upload, X } from 'lucide-react'
+import { useCallback, useState } from 'react'
+import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
+import { useNavigate } from 'react-router-dom'
+import { z } from 'zod'
 import { datasetsApi } from '../api/datasets'
 import TopNavbar from '../components/layout/TopNavbar'
 import Spinner from '../components/ui/Spinner'
@@ -48,8 +48,12 @@ export default function UploadPage() {
       toast.success('Dataset uploaded successfully!')
       navigate(`/datasets/${dataset.id}`)
     },
-    onError: (err: Error) => {
-      toast.error(err.message || 'Upload failed')
+    onError: (err: unknown) => {
+      const message = err instanceof Error ? err.message : 'Upload failed'
+      const friendlyMessage = message.includes('403') || message.includes('insufficient permissions')
+        ? 'Only admin users can upload datasets.'
+        : message
+      toast.error(friendlyMessage)
     },
   })
 
